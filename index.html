@@ -143,7 +143,7 @@ footer{background:var(--ink)}
   </div>
   <div class="cards">
     <div class="card rv" id="count"><b>05</b><p>Compact discs in<br>the complete edition</p></div>
-    <div class="card rv"><b>3</b><p>Names:<br>4Core, Icon, Taylore</p></div>
+    <div class="card rv"><b>2</b><p>Names:<br>4Core, Icon Taylore</p></div>
     <div class="card rv"><b>0</b><p>Minds, members,<br>clans</p></div>
   </div>
 </section>
@@ -212,9 +212,9 @@ let dirty=true;
 const TEXTS={
   tracks:"01 CODE:Veronica — 4COR3 / 02 !!!!!!!!!!!!JES!!!!!!!!!!!! (feat. 4CORE) — 4COR3 / 03 VO1DWAR — 4COR3 / 04 osmanben1aden — 4COR3 / 05 HO KEY — 4COR3",
   notes:"OGSTAYLORE collects 4COR3 and MYECO on five compact discs. No mind, no members, no clan. Both discographies stream in full on SoundCloud, below.",
-  credits:"Music / 4COR3, MYECO\nNames / 4Core, Icon, Taylore\nLabel / OGSTAYLORE\nFormat / Five compact discs\nStreams / SoundCloud"
+  credits:"Music / 4COR3, MYECO\nNames / 4Core, Icon Taylore\nLabel / OGSTAYLORE\nFormat / Five compact discs\nStreams / SoundCloud"
 };
-const HERO_SRC="OGSTAYLORE opens five discs. no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs. CODE:Veronica, JES, VO1DWAR, osmanben1aden, HO KEY. 4Core, Icon, Taylore. Streams at soundcloud.com/coreforu and soundcloud.com/myeco. Play in order. ";
+const HERO_SRC="OGSTAYLORE opens five discs. no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs. CODE:Veronica, JES, VO1DWAR, osmanben1aden, HO KEY. 4Core, Icon Taylore. Streams at soundcloud.com/coreforu and soundcloud.com/myeco. Play in order. ";
 let tab='tracks';
 
 /* ---------- smooth scroll ---------- */
@@ -383,7 +383,7 @@ async function initGL(){
     x.font='44px "IBM Plex Mono", monospace';x.fillText(TR[i][0],N/2,915);
     x.font='26px "IBM Plex Mono", monospace';x.fillText(`${TR[i][1]} · 0${i+1}`,N/2,958);x.textAlign='left';put(x,logo,N/2+150,330,380);rings(x)});
   const cover=sheet(x=>{put(x,pix,N/2,560,1100);put(x,logo,880,1010,460);mono(x,36,['OGSTAYLORE','5CD SET'],70,110)});
-  const inside=sheet(x=>{mono(x,30,['OGSTAYLORE — FIVE CD EDITION','','01  CODE:Veronica','02  !!!JES!!! (feat. 4CORE)','03  VO1DWAR','04  osmanben1aden','05  HO KEY','','4COR3 — 4Core / Icon / Taylore','soundcloud.com/coreforu','','no mind / no members / no clan'],70,110)});
+  const inside=sheet(x=>{mono(x,30,['OGSTAYLORE — FIVE CD EDITION','','01  CODE:Veronica','02  !!!JES!!! (feat. 4CORE)','03  VO1DWAR','04  osmanben1aden','05  HO KEY','','4Core / Icon Taylore','soundcloud.com/coreforu','','no mind / no members / no clan'],70,110)});
 
   // ---- disc ----
   const G={label:new THREE.RingGeometry(.3,.985,128,1),hub:new THREE.RingGeometry(.125,.3,64,1),
