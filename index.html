@@ -259,15 +259,23 @@ $('#copyId').onclick=e=>copy(e.target,'ogstaylore-5cd','Copy');
     if(!ac){ac=new AudioContext();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
       buf=await fetch('assets/you-not-ready.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b));
       voice(ac.currentTime+.05)}
-    await ac.resume();const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(.9,t+1.2);
+    await ac.resume();fade(ducked?0:.9,1.2);
     on=true;btn.textContent='Sound on';btn.setAttribute('aria-pressed','true');
   }
-  function stop(){const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.8);
+  function fade(v,d){const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(v,t+d)}
+  function stop(){fade(0,.8);
     setTimeout(()=>{if(!on)ac.suspend()},900);on=false;btn.textContent='Sound off';btn.setAttribute('aria-pressed','false')}
   btn.onclick=e=>{e.stopPropagation();if(on){stop();userOff=true;localStorage.setItem('og-sound','off')}else{userOff=false;localStorage.removeItem('og-sound');start().catch(err=>console.warn('music:',err))}};
   // browsers block autoplay: start on the first interaction unless the visitor turned it off
   const first=e=>{if(e.target===btn)return;removeEventListener('pointerdown',first);removeEventListener('keydown',first);if(!userOff&&!on)start().catch(err=>console.warn('music:',err))};
   addEventListener('pointerdown',first);addEventListener('keydown',first);
+  // duck the site loop while a SoundCloud player below is playing
+  let ducked=false;const playing=new Set();
+  const duck=()=>{ducked=playing.size>0;if(on)fade(ducked?0:.9,ducked?.6:1.5)};
+  const sc=document.createElement('script');sc.src='https://w.soundcloud.com/player/api.js';
+  sc.onload=()=>$$('.sc iframe').forEach(f=>{const w=SC.Widget(f),E=SC.Widget.Events;
+    w.bind(E.PLAY,()=>{playing.add(f);duck()});[E.PAUSE,E.FINISH].forEach(ev=>w.bind(ev,()=>{playing.delete(f);duck()}))});
+  document.head.append(sc);
 }
 
 /* ---------- scattered text field ---------- */
