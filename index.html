@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OGSTAYLORE — 5CD Set</title>
+<meta name="description" content="OGSTAYLORE — five compact discs. 4COR3 and MYECO. No mind, no members, no clan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#04060c; --navy:#0a1430; --deep:#0d1d4a; --chalk:#e6eaf3; --stone:#9aa6c4; --accent:#3d6bff;
+  --ease:cubic-bezier(.2,.7,.1,1); --pad:clamp(1rem,2.2vw,2rem);
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{background:var(--ink)}
+body{font:400 17px/1.5 var(--display);letter-spacing:-.01em;color:var(--chalk);background:var(--ink);font-optical-sizing:auto;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.mono,.strip,.label,.tabs button,.btn,.specs dt,.specs dd,.row span{font:400 .85rem/1.3 var(--mono);letter-spacing:-.03em;text-transform:uppercase}
+.bullet::before{content:"";display:inline-block;width:.7em;height:.7em;background:currentColor;margin-right:.5em;vertical-align:-.05em}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:var(--pad);position:relative;z-index:2}
+.strip nav{display:flex;gap:1.75rem}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.ul:hover{background-size:100% 1px}
+
+#progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform-origin:0 0;transform:scaleX(0);z-index:40}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+
+/* text field */
+.field{position:absolute;top:0;bottom:0;left:var(--pad);right:var(--pad);pointer-events:none;z-index:0}
+.field canvas{position:sticky;top:0;display:block;width:100%}
+
+/* hero */
+#hero{position:relative;height:100svh;min-height:640px;display:flex;flex-direction:column;background:var(--ink)}
+.motion #hero{height:260svh}
+.wordmark{position:relative;z-index:1;font:400 clamp(3.4rem,16.4vw,22rem)/.8 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.055em;padding:3rem var(--pad) 0;margin-left:-.03em;animation:rise 1.1s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.cta{margin-top:auto;position:relative;z-index:10;display:flex;justify-content:center;align-items:center;gap:1.5rem;background:var(--accent);color:var(--ink);font:400 clamp(1.2rem,2.6vw,2.2rem)/1 var(--display);padding:clamp(1.2rem,2.4vw,2rem);transition:background .3s var(--ease),color .3s var(--ease)}
+.cta i{font-style:normal;transition:transform .3s var(--ease)}
+.cta:hover{background:var(--ink);color:var(--accent)}
+.cta:hover i{transform:translate(4px,-4px)}
+
+/* about */
+#about{background:var(--navy);color:var(--chalk);padding-bottom:var(--pad)}
+.lede{font:400 clamp(2.1rem,6.6vw,6.6rem)/.96 var(--display);letter-spacing:-.04em;padding:2rem var(--pad) 4rem}
+.lede .w{opacity:.14;transition:opacity .4s var(--ease)}
+.lede .w.on{opacity:1}
+.note{font:400 .75rem/1.2 var(--mono);letter-spacing:-.03em;text-transform:uppercase;display:inline-block;max-width:10ch;vertical-align:super;margin-left:.3em}
+.rule{display:inline-block;width:11vw;height:1px;background:currentColor;vertical-align:middle;position:relative;margin:0 .2em}
+.rule.arrow::after{content:"";position:absolute;right:0;top:-4px;border:4px solid transparent;border-left:7px solid currentColor;border-right:0;transform:translateX(2px)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--chalk);margin:0 var(--pad) 1px}
+.row div{position:relative;padding:.9rem .75rem 2.4rem;border-left:1px solid var(--chalk);overflow:hidden}
+.row div:first-child{border-left:0}
+.row span{position:relative;z-index:1;transition:color .3s .9s}
+.row .hl::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .9s var(--ease) .5s}
+.row.in .hl::before{transform:none}
+.row.in .hl span{color:var(--chalk)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 var(--pad)}
+.card{background:var(--ink);color:var(--chalk);min-height:clamp(15rem,32vw,30rem);display:flex;flex-direction:column;justify-content:space-between;padding:1rem}
+.card b{font:400 clamp(6rem,19vw,19rem)/.8 var(--display);letter-spacing:-.05em}
+.card p{font:400 clamp(.8rem,1.5vw,1.3rem)/1.3 var(--mono);letter-spacing:-.03em;text-transform:uppercase}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* pinned */
+.pin{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.motion .pin{position:sticky;top:0;height:100vh}
+.motion #booklet{height:340vh}
+.motion #spec{height:550vh}
+#booklet .pin{background:var(--ink)}
+.tabs{position:relative;display:flex;outline:1px solid rgb(230 234 243/.4);padding:.3rem}
+.tabs button{position:relative;z-index:1;padding:.5rem .9rem;transition:color .3s var(--ease)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.slab{position:absolute;top:.3rem;bottom:.3rem;background:var(--chalk);transition:left .3s var(--ease),width .3s var(--ease)}
+.btn{background:var(--accent);color:var(--ink);padding:.7rem 1rem;transition:background .3s var(--ease)}
+.btn:hover{background:var(--chalk)}
+.head{position:relative;z-index:1;font:400 clamp(4.5rem,15vw,14rem)/.8 var(--display);letter-spacing:-.05em;padding:1rem var(--pad)}
+.head span{display:inline-block}
+.head .l2{margin-left:30%}
+.liner{position:relative;z-index:1;margin:auto var(--pad) 1rem auto;width:min(40rem,calc(100% - 2*var(--pad)))}
+.liner textarea{display:block;width:100%;margin-top:.6rem;background:transparent;color:var(--chalk);border:1px solid rgb(230 234 243/.4);font:400 1.2rem/1.4 var(--display);padding:.6rem .8rem;height:calc(2.8rem + 1.2rem + 2px);resize:none}
+#spec .pin{background:var(--deep);color:var(--chalk)}
+.spec-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:0 var(--pad) var(--pad)}
+.spec-l{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.specs{display:grid;grid-template-columns:1fr 1.4fr;border-top:1px solid var(--chalk)}
+.specs dt,.specs dd{padding:.7rem 0;border-bottom:1px solid var(--chalk)}
+.specs dd{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.specs button{background:var(--ink);color:var(--accent);padding:.25rem .6rem;font:inherit}
+.fbox{position:relative;display:grid;place-items:center}
+.fbox .c{position:absolute;width:14px;height:14px;border:0 solid var(--chalk)}
+.fbox .c1{top:0;left:0;border-width:1px 0 0 1px}.fbox .c2{top:0;right:0;border-width:1px 1px 0 0}
+.fbox .c3{bottom:0;left:0;border-width:0 0 1px 1px}.fbox .c4{bottom:0;right:0;border-width:0 1px 1px 0}
+.bigO{font:400 clamp(16rem,38vw,38rem)/.8 var(--display);letter-spacing:-.05em;color:var(--ink)}
+.gl.motion .bigO{visibility:hidden}
+
+/* discography */
+#disco{background:var(--navy);padding-bottom:var(--pad);position:relative;z-index:25}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:0 var(--pad)}
+.sc iframe{display:block;width:100%;height:460px;border:0;margin-top:.6rem;background:var(--ink)}
+footer{background:var(--ink)}
+
+@media (max-width:759px){
+  .cards{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr}
+  .fbox{order:-1}.bigO{font-size:62vw}
+  .tabs{width:100%}.tabs button{flex:1}
+  .strip{flex-wrap:wrap}
+  .rule{width:14vw}
+  .sc{grid-template-columns:1fr}
+  .row span{font-size:.65rem}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js"}}</script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="hero">
+  <div class="field" data-seed="3"></div>
+  <div class="strip">
+    <span class="bullet">OGSTAYLORE / 5CD Set</span>
+    <span class="bullet">5CD edition</span>
+    <nav><button class="ul" id="snd" aria-pressed="false">Sound off</button><a class="ul" href="#about">About</a><a class="ul" href="#booklet">Booklet</a><a class="ul" href="#spec">Spec</a></nav>
+  </div>
+  <h1 class="wordmark">OGSTAYLORE</h1>
+  <a class="cta" id="cta" href="#about"><i>↗</i>Explore the set<i>↗</i></a>
+</header>
+
+<main>
+<section id="about">
+  <div class="strip rv"><span class="bullet">About this album</span></div>
+  <p class="lede" id="lede">OGSTAYLORE opens five discs<sup class="note">SET (5 CDS)</sup> <span class="rule arrow"></span> no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs<sup class="note">EDITION (FULL)</sup> <span class="rule"></span> play in order.</p>
+  <div class="row rv" id="row">
+    <div><span>No mind</span></div><div><span>No members</span></div><div><span>No clan</span></div><div><span>4COR3</span></div><div class="hl"><span>MYECO</span></div>
+  </div>
+  <div class="cards">
+    <div class="card rv" id="count"><b>05</b><p>Compact discs in<br>the complete edition</p></div>
+    <div class="card rv"><b>2</b><p>Artists:<br>4COR3, MYECO</p></div>
+    <div class="card rv"><b>0</b><p>Minds, members,<br>clans</p></div>
+  </div>
+</section>
+
+<section id="booklet">
+  <div class="pin">
+    <div class="field" data-seed="7"></div>
+    <div class="strip">
+      <span class="bullet">FIVE / CD EDITION</span>
+      <div class="tabs" role="tablist"><div class="slab"></div>
+        <button role="tab" aria-selected="true" data-k="tracks">Tracks</button><button role="tab" aria-selected="false" data-k="notes">Notes</button><button role="tab" aria-selected="false" data-k="credits">Credits</button>
+      </div>
+      <button class="btn" id="copyB">Copy booklet</button>
+    </div>
+    <h2 class="head"><span>For</span><br><span class="l2" id="ears">the ears.</span></h2>
+    <div class="liner"><span class="label bullet">Liner notes</span><textarea id="liner" readonly aria-label="Liner notes"></textarea></div>
+    <div class="strip"><span class="bullet">OGSTAYLORE / 4COR3 · MYECO</span><span class="bullet">COMPACT DISC 05</span></div>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="pin">
+    <div class="strip"><span class="bullet">OGSTAYLORE specification</span></div>
+    <div class="spec-grid">
+      <div class="spec-l">
+        <dl class="specs">
+          <dt>Edition ID</dt><dd>ogstaylore-5cd <button id="copyId">Copy</button></dd>
+          <dt>Format</dt><dd>5CD</dd>
+          <dt>Type</dt><dd>Collector edition</dd>
+        </dl>
+        <dl class="specs">
+          <dt>Contents</dt><dd>4COR3 and MYECO discography</dd>
+          <dt>Streams</dt><dd>soundcloud.com/coreforu<br>soundcloud.com/myeco</dd>
+          <dt>Presented in</dt><dd>Five CDs in one transparent case</dd>
+        </dl>
+      </div>
+      <div class="fbox"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><span class="bigO" id="bigO">O</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="disco">
+  <div class="strip"><span class="bullet">Discography</span></div>
+  <div class="sc">
+    <div><a class="mono bullet ul" href="https://soundcloud.com/coreforu" target="_blank" rel="noopener">4COR3 — soundcloud.com/coreforu</a>
+      <iframe title="4COR3 on SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/coreforu&color=%233d6bff&auto_play=false&show_comments=false&visual=false"></iframe></div>
+    <div><a class="mono bullet ul" href="https://soundcloud.com/myeco" target="_blank" rel="noopener">MYECO — soundcloud.com/myeco</a>
+      <iframe title="MYECO on SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/myeco&color=%233d6bff&auto_play=false&show_comments=false&visual=false"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer class="strip"><span class="bullet">OGSTAYLORE / 5CD Set</span><a class="bullet ul" href="#booklet">Back to booklet</a></footer>
+
+<script type="module">
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ss=t=>(t=clamp(t),t*t*t*(t*(t*6-15)+10)); // smootherstep
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STATIC=reduce||innerWidth<760;
+if(!STATIC) document.documentElement.classList.add('motion');
+const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+let dirty=true;
+
+/* ---------- copy ---------- */
+const TEXTS={
+  tracks:"01 NO MIND / 02 NO MEMBERS / 03 NO CLAN / 04 4COR3 — soundcloud.com/coreforu / 05 MYECO — soundcloud.com/myeco",
+  notes:"OGSTAYLORE collects 4COR3 and MYECO on five compact discs. No mind, no members, no clan. Both discographies stream in full on SoundCloud, below.",
+  credits:"Music / 4COR3, MYECO\nLabel / OGSTAYLORE\nFormat / Five compact discs\nStreams / SoundCloud"
+};
+const HERO_SRC="OGSTAYLORE opens five discs. no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs. No mind, No members, No clan, 4COR3, MYECO. Streams at soundcloud.com/coreforu and soundcloud.com/myeco. Play in order. ";
+let tab='tracks';
+
+/* ---------- smooth scroll ---------- */
+const lenis=(!STATIC&&window.Lenis)?new Lenis({lerp:.12,smoothWheel:true}):null;
+if(lenis) lenis.on('scroll',()=>dirty=true);
+addEventListener('scroll',()=>dirty=true,{passive:true});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=$(a.getAttribute('href')); if(!t) return; e.preventDefault();
+  lenis?lenis.scrollTo(t):t.scrollIntoView({behavior:reduce?'auto':'smooth'});
+}));
+
+/* ---------- reveals ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='count')countUp(e.target.querySelector('b'))}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.1+'s';io.observe(el)});
+function countUp(b){const t0=performance.now();(function f(t){const k=clamp((t-t0)/1500);b.textContent=String(Math.round(5*(1-Math.pow(1-k,4)))).padStart(2,'0');if(k<1)requestAnimationFrame(f)})(t0)}
+// word split
+const lede=$('#lede');
+[...lede.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim())f.append(w);else{const s=document.createElement('span');s.className='w';s.textContent=w;f.append(s)}});n.replaceWith(f)});
+const words=$$('#lede .w');
+
+/* ---------- tabs ---------- */
+const liner=$('#liner'), slab=$('.slab');
+function setTab(k){tab=k;$$('.tabs button').forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-selected',on);if(on){slab.style.left=b.offsetLeft+'px';slab.style.width=b.offsetWidth+'px'}});liner.value=TEXTS[k].replaceAll(' / ','\n');fields.forEach(f=>f.src&&f.rebuild())}
+$$('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.k));
+function copy(btn,text,label){navigator.clipboard?.writeText(text).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent=label,1600)})}
+$('#copyB').onclick=e=>copy(e.target,Object.values(TEXTS).join('\n\n'),'Copy booklet');
+$('#copyId').onclick=e=>copy(e.target,'ogstaylore-5cd','Copy');
+
+/* ---------- music: gapless crossfaded loop, toggle ---------- */
+{
+  const btn=$('#snd'), XF=3; // seconds of crossfade at the loop seam
+  let ac,master,buf,on=false,userOff=localStorage.getItem('og-sound')==='off',timer;
+  function voice(at,offset=0){
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.connect(g).connect(master);
+    const end=at+buf.duration-offset;
+    g.gain.setValueAtTime(offset?1:0,at);if(!offset)g.gain.linearRampToValueAtTime(1,at+XF);
+    g.gain.setValueAtTime(1,end-XF);g.gain.linearRampToValueAtTime(0,end);
+    s.start(at,offset);s.stop(end+.05);
+    timer=setTimeout(()=>voice(end-XF),(end-XF-ac.currentTime-1)*1000); // next copy starts while this one fades
+  }
+  async function start(){
+    if(!ac){ac=new AudioContext();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+      buf=await fetch('assets/you-not-ready.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b));
+      voice(ac.currentTime+.05)}
+    await ac.resume();const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(.9,t+1.2);
+    on=true;btn.textContent='Sound on';btn.setAttribute('aria-pressed','true');
+  }
+  function stop(){const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.8);
+    setTimeout(()=>{if(!on)ac.suspend()},900);on=false;btn.textContent='Sound off';btn.setAttribute('aria-pressed','false')}
+  btn.onclick=e=>{e.stopPropagation();if(on){stop();userOff=true;localStorage.setItem('og-sound','off')}else{userOff=false;localStorage.removeItem('og-sound');start().catch(err=>console.warn('music:',err))}};
+  // browsers block autoplay: start on the first interaction unless the visitor turned it off
+  const first=e=>{if(e.target===btn)return;removeEventListener('pointerdown',first);removeEventListener('keydown',first);if(!userOff&&!on)start().catch(err=>console.warn('music:',err))};
+  addEventListener('pointerdown',first);addEventListener('keydown',first);
+}
+
+/* ---------- scattered text field ---------- */
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const FINE=matchMedia('(pointer:fine)').matches;
+function makeField(box){
+  const seed=+box.dataset.seed, src=seed===7?()=>TEXTS[tab].replace(/\n/g,' / ')+' ':()=>HERO_SRC;
+  const cv=document.createElement('canvas'), ctx=cv.getContext('2d'); box.append(cv);
+  let lines=[],cw=8,lh=14,font='',dpr=1,off=0,awake=false,shock=0,shockR=0,needDraw=true;
+  const disp=new Map(), mouse={x:-1e5,y:-1e5};
+  const F={src:seed===7,rebuild:build,box};
+  function build(){
+    const r=box.getBoundingClientRect(), fs=.78*rem; lh=fs*1.75; font=`${fs}px "IBM Plex Mono", monospace`;
+    dpr=Math.min(devicePixelRatio,2); const ch=Math.min(innerHeight,r.height);
+    cv.width=r.width*dpr; cv.height=ch*dpr; cv.style.height=ch+'px';
+    ctx.font=font; cw=ctx.measureText('M').width;
+    const cols=innerWidth<760?2:4, gap=2*rem, colW=(r.width-gap*(cols-1))/cols, n=Math.floor(colW/cw), rows=Math.ceil(r.height/lh);
+    const R=rng(seed), s=src(); lines=[]; disp.clear();
+    for(let c=0;c<cols;c++){let pos=Math.floor(R()*s.length);for(let row=0;row<rows;row++){
+      if(R()<.12) continue;
+      const ind=R()<.3?Math.floor(R()*n*.3):0; let len=Math.max(0,Math.floor(n*(.55+R()*.45))-ind);
+      if(R()<.12) len=Math.floor(len*R());
+      let t='';while(t.length<len){if(R()<.05){t+=' '.repeat(6+Math.floor(R()*13));continue}let k=s[pos++%s.length];if(R()<.035)k=' ';t+=k}
+      lines.push({x:c*(colW+gap)+ind*cw,y:row*lh+lh*.8,s:t.slice(0,len),hot:0});
+    }}
+    needDraw=true;
+  }
+  const C0='rgba(230,234,243,.17)',C1='rgba(230,234,243,.45)',C2='rgba(61,107,255,.65)',C3='#3d6bff';
+  function draw(){
+    const r=box.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    off=clamp(-r.top,0,Math.max(0,r.height-cv.height/dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.font=font;
+    const H=cv.height/dpr;
+    for(let i=0;i<lines.length;i++){const L=lines[i],y=L.y-off;if(y<-lh*4||y>H+lh*4)continue;
+      if(!L.hot){ctx.fillStyle=C0;ctx.fillText(L.s,L.x,y);continue}
+      for(let j=0;j<L.s.length;j++){const k=L.s[j];if(k===' ')continue;const p=disp.get(i*4096+j);let dx=0,dy=0,m=0;if(p){dx=p.x;dy=p.y;m=Math.hypot(dx,dy)}
+        ctx.fillStyle=m<1?C0:m<6?C1:m<16?C2:C3;ctx.fillText(k,L.x+j*cw+dx,y+dy)}
+    }
+  }
+  function step(){
+    const r=box.getBoundingClientRect(), mx=mouse.x-r.left, my=mouse.y-r.top;
+    const forces=[[mx,my,150,4]]; if(shock>.02) forces.push([mx,my,shockR,20*shock]);
+    for(const [fx,fy,R,K] of forces){for(let i=0;i<lines.length;i++){const L=lines[i];if(Math.abs(L.y-my)>R+lh)continue;
+      for(let j=0;j<L.s.length;j++){if(L.s[j]===' ')continue;const hx=L.x+j*cw+cw/2,hy=L.y-lh*.3,dx=hx-fx,dy=hy-fy,d=Math.hypot(dx,dy);if(d>=R||d<.01)continue;
+        const f=(1-d/R)**2*K, key=i*4096+j;let p=disp.get(key);if(!p){p={x:0,y:0,vx:0,vy:0,i};disp.set(key,p);L.hot++}p.vx+=dx/d*f;p.vy+=dy/d*f}}}
+    if(shock>.02){shock*=.9;shockR+=18}
+    for(const [key,p] of disp){p.vx=(p.vx-p.x*.05)*.84;p.vy=(p.vy-p.y*.05)*.84;p.x+=p.vx;p.y+=p.vy;
+      if(Math.abs(p.x)+Math.abs(p.y)+Math.abs(p.vx)+Math.abs(p.vy)<.05){disp.delete(key);lines[p.i].hot--}}
+    const r2=box.getBoundingClientRect(), near=mouse.x>r2.left-150&&mouse.x<r2.right+150&&mouse.y>Math.max(-150,r2.top-150)&&mouse.y<Math.min(innerHeight+150,r2.bottom+150);
+    awake=disp.size>0||(near&&shock>.02)||near;
+  }
+  if(FINE){
+    addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;awake=true},{passive:true});
+    addEventListener('pointerdown',e=>{const r=box.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom)return;shock=1;shockR=150;awake=true});
+    document.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e5});
+  }
+  F.tick=(scrolled)=>{if(awake){step();needDraw=true}if(needDraw||scrolled){needDraw=false;draw()}};
+  return F;
+}
+const fields=$$('.field').map(makeField);
+
+/* ---------- 3D layer ---------- */
+let gl=null;
+try{ gl=await initGL() }catch(err){ console.warn('WebGL layer off:',err) }
+
+async function initGL(){
+  const THREE=await import('three');
+  const canvas=$('#gl');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,premultipliedAlpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.04;
+  renderer.setClearColor(0,0);
+  document.documentElement.classList.add('gl');
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,1,1,10000);
+  let W=innerWidth,H=innerHeight;
+
+  // studio env: four bright panels in a dark grey room (cool grade)
+  {const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:0x14171f,side:THREE.BackSide})));
+   const pm=new THREE.MeshBasicMaterial({color:new THREE.Color(5,5.4,6.5),side:THREE.DoubleSide});
+   [[0,9.5,0,Math.PI/2,0,12,5],[-9.5,2,0,0,Math.PI/2,6,8],[9.5,1,3,0,Math.PI/2,4,10],[2,3,-9.5,0,0,9,4]].forEach(([x,y,z,rx,ry,w,h])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),pm);m.position.set(x,y,z);m.rotation.set(rx,ry,0);s.add(m)});
+   scene.environment=new THREE.PMREMGenerator(renderer).fromScene(s,.02).texture;}
+  const sun=new THREE.DirectionalLight(0xffffff,1.5); sun.position.set(-1,1.2,1); scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xd6defc,0x0a1030,.5));
+
+  // ---- textures from the cut-out logos ----
+  await document.fonts.load('30px "IBM Plex Mono"').catch(()=>{});
+  const img=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+  const N=1254, GROUND='#cdd3df', INK='#0a1230';
+  const tint=(im,col)=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return c};
+  const [stk,logo,nomind,pix]=(await Promise.all(['sticker','logo_noise','nomind','pixlogo'].map(n=>img(`assets/${n}.png`)))).map(i=>tint(i,INK));
+  const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  function sheet(fn){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle=GROUND;x.fillRect(0,0,N,N);
+    const R=rng(11);for(let i=0;i<3000;i++){x.fillStyle=`rgba(10,18,48,${R()*.3})`;x.fillRect(R()*N,R()*N,1.6,1.6)}
+    fn(x);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;return t}
+  const put=(x,im,cx,cy,w,rot=0)=>{const h=w*im.height/im.width;x.save();x.translate(cx,cy);x.rotate(rot);x.drawImage(im,-w/2,-h/2,w,h);x.restore()};
+  const rings=x=>{x.strokeStyle=INK;x.lineWidth=2;[600,548,212].forEach(r=>{x.beginPath();x.arc(N/2,N/2,r,0,7);x.stroke()});
+    for(let a=0;a<360;a+=3){const t=a*Math.PI/180,r1=a%30?566:552;x.beginPath();x.moveTo(N/2+Math.cos(t)*r1,N/2+Math.sin(t)*r1);x.lineTo(N/2+Math.cos(t)*596,N/2+Math.sin(t)*596);x.stroke()}};
+  const mono=(x,size,lines,X,Y)=>{x.fillStyle=INK;x.font=`${size}px "IBM Plex Mono", monospace`;lines.forEach((l,i)=>x.fillText(l,X,Y+i*size*1.5))};
+  const texA=sheet(x=>{rings(x);put(x,logo,N/2,390,720);put(x,nomind,N/2,900,300)});
+  const texB=sheet(x=>{rings(x);put(x,pix,N/2,380,840);put(x,nomind,N/2+40,880,250);mono(x,30,['4COR3 · MYECO'],N/2-120,1060)});
+  const texC=sheet(x=>{rings(x);put(x,stk,N/2,N/2,860)});
+  const cover=sheet(x=>{put(x,pix,N/2,560,1100);put(x,logo,880,1010,460);mono(x,36,['OGSTAYLORE','5CD SET'],70,110)});
+  const inside=sheet(x=>{mono(x,30,['OGSTAYLORE — FIVE CD EDITION','','01  NO MIND','02  NO MEMBERS','03  NO CLAN','04  4COR3   soundcloud.com/coreforu','05  MYECO   soundcloud.com/myeco','','no mind / no members / no clan'],70,110)});
+
+  // ---- disc ----
+  const G={label:new THREE.RingGeometry(.3,.985,128,1),hub:new THREE.RingGeometry(.125,.3,64,1),
+    rim:new THREE.CylinderGeometry(1,1,.02,128,1,true).rotateX(Math.PI/2),hole:new THREE.CylinderGeometry(.125,.125,.02,48,1,true).rotateX(Math.PI/2),
+    bevel:new THREE.TorusGeometry(.99,.011,6,128),stack:new THREE.TorusGeometry(.2,.006,6,64),accent:new THREE.TorusGeometry(1.004,.009,8,160)};
+  const M={data:new THREE.MeshPhysicalMaterial({color:0xd8dce6,metalness:1,roughness:.1,iridescence:.32,iridescenceIOR:1.8,iridescenceThicknessRange:[150,600],clearcoat:.65,clearcoatRoughness:.06}),
+    silver:new THREE.MeshStandardMaterial({color:0xc9ced8,metalness:1,roughness:.25}),
+    clear:new THREE.MeshPhysicalMaterial({color:0xe8eeff,roughness:.08,transparent:true,opacity:.35,clearcoat:1,side:THREE.DoubleSide}),
+    accent:new THREE.MeshBasicMaterial({color:0x3d6bff})};
+  const labelMat=t=>new THREE.MeshStandardMaterial({map:t,metalnessMap:t,metalness:1,roughness:.42});
+  const LABELS=[labelMat(texA),labelMat(texC),labelMat(texB),labelMat(texA),labelMat(texB)];
+  function makeDisc(i){const g=new THREE.Group(),add=(geo,mat,z=0,ry=0)=>{const m=new THREE.Mesh(geo,mat);m.position.z=z;m.rotation.y=ry;g.add(m);return m};
+    add(G.label,LABELS[i],.01);add(G.label,M.data,-.01,Math.PI);add(G.hub,M.clear,.01);add(G.hub,M.clear,-.01);
+    add(G.rim,M.silver);add(G.bevel,M.silver);add(G.hole,M.clear);add(G.stack,M.clear,.011);add(G.stack,M.clear,-.011);
+    if(i===4) add(G.accent,M.accent);
+    scene.add(g);return g}
+  const discs=[0,1,2,3,4].map(makeDisc), minis=[0,1,2,3,4].map(makeDisc);
+
+  // ---- jewel case ----
+  const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,ior:1.49,roughness:.12,thickness:.05,clearcoat:.9,clearcoatRoughness:.1,metalness:0});
+  const glassR=glass.clone();glassR.roughness=.16;
+  const smoke=new THREE.MeshPhysicalMaterial({color:0x0b1022,roughness:.3,transparent:true,opacity:.62,clearcoat:.5});
+  function plate(w,h,d,r=.04){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+    return new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:2,curveSegments:6})}
+  const caseG=new THREE.Group(), mesh=(geo,mat,x=0,y=0,z=0,p=caseG)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);p.add(m);return m};
+  mesh(plate(2.36,2.1,.06),glassR,0,0,-.13);
+  mesh(plate(2.1,2.02,.06),smoke,.1,0,-.07);
+  mesh(new THREE.CylinderGeometry(.16,.16,.05,40).rotateX(Math.PI/2),smoke,.08,0,.015);
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2;const t=mesh(new THREE.BoxGeometry(.035,.05,.07),smoke,.08+Math.cos(a)*.115,Math.sin(a)*.115,.03);t.rotation.z=a}
+  mesh(new THREE.BoxGeometry(.16,2.1,.34),glass,-1.1,0,.04);
+  [.92,-.92].forEach(y=>mesh(new THREE.CylinderGeometry(.025,.025,.16,12),M.silver,-1.18,y,.24));
+  const lid=new THREE.Group();lid.position.set(-1.18,0,.25);caseG.add(lid);
+  mesh(plate(2.36,2.1,.04),glass,1.18,0,-.04,lid);
+  mesh(new THREE.BoxGeometry(2.36,.03,.3),glass,1.18,1.035,-.17,lid);
+  mesh(new THREE.BoxGeometry(2.36,.03,.3),glass,1.18,-1.035,-.17,lid);
+  [.6,-.6].forEach(y=>mesh(new THREE.BoxGeometry(.05,.3,.08),glass,2.37,y,-.06,lid));
+  const bk=new THREE.PlaneGeometry(2.02,2.02);
+  mesh(bk,new THREE.MeshStandardMaterial({map:cover,roughness:.7}),1.2,0,-.045,lid);
+  mesh(bk,new THREE.MeshStandardMaterial({map:inside,roughness:.7}),1.2,0,-.05,lid).rotation.y=Math.PI;
+  scene.add(caseG);
+
+  // ---- extruded "O" with slot ----
+  const O=new THREE.Group();scene.add(O);let Ogeo=null,slot=null,Odim={rx:1,ry:1,th:1};
+  const blackMat=new THREE.MeshStandardMaterial({color:0x080b14,roughness:.55,metalness:.15});
+  function buildO(){
+    O.clear();Ogeo?.dispose();const r=$('#bigO').getBoundingClientRect();
+    const rx=r.width*.46, ry=r.height*.5, th=rx*.36, s=new THREE.Shape();s.absellipse(0,0,rx,ry,0,Math.PI*2);
+    const h=new THREE.Path();h.absellipse(0,0,rx-th,ry-th*.8,0,Math.PI*2,true);s.holes.push(h);
+    Ogeo=new THREE.ExtrudeGeometry(s,{depth:rx*.35,bevelEnabled:true,bevelThickness:3,bevelSize:3,bevelSegments:3,curveSegments:64});
+    const m=new THREE.Mesh(Ogeo,blackMat);m.position.z=-rx*.35;O.add(m);
+    slot=new THREE.Mesh(new THREE.PlaneGeometry(Math.max(4,th*.09),ry*.95),new THREE.MeshBasicMaterial({color:0}));
+    slot.position.set(-rx+th/2,0,4);O.add(slot);Odim={rx,ry,th};
+  }
+
+  // ---- pose helpers (world units = CSS px, origin at viewport centre) ----
+  const V=(x,y,z=0)=>new THREE.Vector3(x,y,z), px=(x,y,z=0)=>V(x-W/2,H/2-y,z);
+  const E=(x,y,z)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z));
+  const P=(p,s,q)=>({p,s,q}), deg=Math.PI/180;
+  const bez=(a,b,c,d,t)=>{const u=1-t;return a.clone().multiplyScalar(u*u*u).addScaledVector(b,3*u*u*t).addScaledVector(c,3*u*t*t).addScaledVector(d,t*t*t)};
+  const blend=(A,B,t,o1=V(),o2=V())=>P(bez(A.p,A.p.clone().add(o1),B.p.clone().add(o2),B.p,t),A.s+(B.s-A.s)*t,A.q.clone().slerp(B.q,t));
+  const set=(o,p)=>{o.position.copy(p.p);o.quaternion.copy(p.q);o.scale.setScalar(p.s)};
+  const FLIP=E(0,Math.PI,0);
+  const inCase=(i,lift=0)=>P(V(.08,0,.03+i*.026+lift).multiplyScalar(caseG.scale.x).applyQuaternion(caseG.quaternion).add(caseG.position),caseG.scale.x,caseG.quaternion.clone().multiply(FLIP));
+  const rect=s=>$(s).getBoundingClientRect();
+  const ENDS=[.51,.565,.625,.685,.745], XS=[.16,.36,.56,.78,1], DS=[1.02,1.3,1.65,2,2.45], ORDER=[2,1,0,1,2];
+
+  function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.position.set(0,0,(H/2)/Math.tan(17.5*deg));cam.near=10;cam.far=cam.position.z*5;cam.updateProjectionMatrix();if(!STATIC)buildO()}
+  resize();
+
+  function render(){
+    const hr=rect('#hero'), bw=rect('#booklet'), sw=rect('#spec');
+    const hp=STATIC?0:clamp(-hr.top/(hr.height-H)), bp=STATIC?0:clamp(-bw.top/(bw.height-H)), sp=STATIC?0:clamp(-sw.top/(sw.height-H));
+    const yOff=STATIC?hr.top:0, R=W*.075;
+    // case
+    caseG.visible=!STATIC; O.visible=!STATIC;
+    if(!STATIC){
+      if(bp>0){
+        const bs=Math.min(340,.235*W,.35*H)/2.36, settle=ss((bp-.6)/.13), turn=ss((bp-.18)/.42)*Math.PI*2;
+        set(caseG,P(px(.42*W,H*(1.35-.77*ss(bp/.2))),bs*(1-.18*settle),E(-.12*(1-settle)+Math.sin(turn)*.08,turn+.25*settle,.05*Math.sin(turn*2))));
+        lid.rotation.y=-171*deg*settle;
+      }else{
+        const rise=ss(hp/.3), dock=ss((hp-.82)/.18), cw=Math.min(W*.3,H*.45)/2.36, cta=rect('#cta');
+        const up=P(px(.65*W,H*(1.4-.88*rise)),cw,E((-12-8*Math.sin(hp*7))*deg,34*deg*Math.sin(hp*4.5)*.8,12*deg*Math.sin(hp*6+.5)));
+        const bar=P(px(cta.left+cta.width/2,cta.top+cta.height/2,40),Math.min(180,W*.3)/2.36,E(0,0,0));
+        set(caseG,blend(up,bar,dock,V(0,0,0),V(0,H*.25,0)));
+        lid.rotation.y=-175*deg*(1-ss((hp-.755)/.08));
+      }
+      caseG.updateMatrixWorld();
+      const fb=rect('#bigO');O.position.copy(px(fb.left+fb.width/2,fb.top+fb.height/2));
+    }
+    // main discs
+    discs.forEach((d,i)=>{
+      d.visible=true;
+      const scatter=P(px(XS[i]*W,H*(.8+i*.025)+yOff),R*DS[i],E(-12*deg,-12*deg,-10*deg));
+      if(STATIC) return set(d,scatter);
+      if(sp>0){
+        const t=clamp((sp-(.01+i*.16))/.35), R0=Math.min(W,H)*.14, sd=Math.min(.65*R0,Odim.ry*.45);
+        const sxy=V(O.position.x+slot.position.x,O.position.y,0), edge=E(0,Math.PI/2,0);
+        const start=P(px(-.12*W,1.15*H),R0,E(.6,.4,.3)), mid=P(px(.42*W,.45*H,60),R0*1.65,E(-.25,.15,-.2+i*.4));
+        const front=P(sxy.clone().setZ(R0*1.2),sd,edge), into=P(sxy.clone().setZ(-R0*1.6),sd,edge);
+        d.visible=t>0&&t<1;
+        return set(d,t<.55?blend(start,mid,ss(t/.55),V(.1*W,.2*H,0),V(-.2*W,-.05*H,0)):t<.82?blend(mid,front,ss((t-.55)/.27),V(.15*W,0,0),V(0,0,R0*2)):blend(front,into,ss((t-.82)/.18)));
+      }
+      if(bp>0){
+        const t=clamp((bp-(.7+(4-i)*.055))/.13);
+        if(t<.35) return set(d,inCase(i,ss(t/.35)*.6));
+        return set(d,blend(inCase(i,.6),P(px(-.35*W,.25*H),caseG.scale.x*1.3,E(-20*deg,30*deg,40*deg)),ss((t-.35)/.65),V(0,.2*H,0),V(.3*W,.1*H,0)));
+      }
+      const t=ss((hp-(ENDS[i]-.2))/.2);
+      set(d,t<=0?scatter:t>=1?inCase(i):blend(scatter,inCase(i),t,V(0,.35*H,0),V(0,.25*H,200)));
+    });
+    // mini discs in the row
+    const row=rect('#row'), cells=$$('#row div'), mp=STATIC?1:clamp((H-row.top)/(H*.75));
+    minis.forEach((d,i)=>{
+      d.visible=row.top<H+300&&row.bottom>-300; if(!d.visible) return;
+      const c=cells[i].getBoundingClientRect(), r=clamp(c.width*.2,21,32);
+      const end=P(px(c.right-r-12,c.top+c.height/2),r,E(-18*deg,14*deg,(-8+i*25)*deg));
+      const t=ss((mp-ORDER[i]*.12)/.55), start=P(px(W/2,H+80),56,E(2+i,1.5,3*i));
+      set(d,blend(start,end,t,V(0,.3*H,0),V(0,.15*H,0)));
+    });
+    renderer.render(scene,cam);
+  }
+  return {render,resize};
+}
+
+/* ---------- loop ---------- */
+const bar=$('#progress'), ears=$('#ears');
+function ui(){
+  const max=document.documentElement.scrollHeight-innerHeight; bar.style.transform=`scaleX(${clamp(scrollY/max)})`;
+  const lr=lede.getBoundingClientRect(), p=clamp((innerHeight*.9-lr.top)/(lr.height+innerHeight*.4));
+  words.forEach((w,i)=>w.classList.toggle('on',i<p*words.length));
+  if(!STATIC){const b=$('#booklet').getBoundingClientRect(), bp=clamp(-b.top/(b.height-innerHeight));
+    const room=ears.parentElement.clientWidth-32-(ears.offsetLeft+ears.offsetWidth);ears.style.transform=`translateX(${Math.max(0,room)*ss(bp/.15)}px)`}
+}
+let resized=false;
+addEventListener('resize',()=>{
+  if((innerWidth<760)!==(STATIC&&!reduce)&&!reduce) return location.reload(); // shortcut: mode is fixed at load, reload when crossing 760px
+  resized=true;dirty=true});
+function frame(t){
+  lenis?.raf(t);
+  if(resized){resized=false;fields.forEach(f=>f.rebuild());gl?.resize();setTab(tab)}
+  const d=dirty;dirty=false;
+  fields.forEach(f=>f.tick(d));
+  if(d){ui();gl?.render()}
+  requestAnimationFrame(frame);
+}
+document.fonts.ready.then(()=>{fields.forEach(f=>f.rebuild());setTab('tracks');gl?.resize();dirty=true});
+setTab('tracks');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
