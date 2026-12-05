@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>OGSTAYLORE — 5CD Set</title>
-<meta name="description" content="OGSTAYLORE — five compact discs. 4COR3 and MYECO. No mind, no members, no clan.">
+<meta name="description" content="OGSTAYLORE — five compact discs. 4Core and Icon Taylore. No mind, no members, no clan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
@@ -137,7 +137,7 @@ footer{background:var(--ink)}
 <main>
 <section id="about">
   <div class="strip rv"><span class="bullet">About this album</span></div>
-  <p class="lede" id="lede">OGSTAYLORE opens five discs<sup class="note">SET (5 CDS)</sup> <span class="rule arrow"></span> no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs<sup class="note">EDITION (FULL)</sup> <span class="rule"></span> play in order.</p>
+  <p class="lede" id="lede">OGSTAYLORE opens five discs<sup class="note">SET (5 CDS)</sup> <span class="rule arrow"></span> no mind, no members, no clan. A collected edition of 4Core and Icon Taylore, pressed on five compact discs<sup class="note">EDITION (FULL)</sup> <span class="rule"></span> play in order.</p>
   <div class="row rv" id="row">
     <div><span>CODE:Veronica</span></div><div><span>!!!!!!!!!!!!JES!!!!!!!!!!!!</span></div><div><span>VO1DWAR</span></div><div><span>osmanben1aden</span></div><div class="hl"><span>HO KEY</span></div>
   </div>
@@ -160,7 +160,7 @@ footer{background:var(--ink)}
     </div>
     <h2 class="head"><span>For</span><br><span class="l2" id="ears">the ears.</span></h2>
     <div class="liner"><span class="label bullet">Liner notes</span><textarea id="liner" readonly aria-label="Liner notes"></textarea></div>
-    <div class="strip"><span class="bullet">OGSTAYLORE / 4COR3 · MYECO</span><span class="bullet">COMPACT DISC 05</span></div>
+    <div class="strip"><span class="bullet">OGSTAYLORE / 4Core · Icon Taylore</span><span class="bullet">COMPACT DISC 05</span></div>
   </div>
 </section>
 
@@ -175,7 +175,7 @@ footer{background:var(--ink)}
           <dt>Type</dt><dd>Collector edition</dd>
         </dl>
         <dl class="specs">
-          <dt>Contents</dt><dd>4COR3 and MYECO discography</dd>
+          <dt>Contents</dt><dd>4Core and Icon Taylore discography</dd>
           <dt>Streams</dt><dd>soundcloud.com/coreforu<br>soundcloud.com/myeco</dd>
           <dt>Presented in</dt><dd>Five CDs in one transparent case</dd>
         </dl>
@@ -210,11 +210,11 @@ let dirty=true;
 
 /* ---------- copy ---------- */
 const TEXTS={
-  tracks:"01 CODE:Veronica — 4COR3 / 02 !!!!!!!!!!!!JES!!!!!!!!!!!! (feat. 4CORE) — 4COR3 / 03 VO1DWAR — 4COR3 / 04 osmanben1aden — 4COR3 / 05 HO KEY — 4COR3",
-  notes:"OGSTAYLORE collects 4COR3 and MYECO on five compact discs. No mind, no members, no clan. Both discographies stream in full on SoundCloud, below.",
-  credits:"Music / 4COR3, MYECO\nNames / 4Core, Icon Taylore\nLabel / OGSTAYLORE\nFormat / Five compact discs\nStreams / SoundCloud"
+  tracks:"01 CODE:Veronica — 4Core / 02 !!!!!!!!!!!!JES!!!!!!!!!!!! (feat. 4CORE) — 4Core / 03 VO1DWAR — 4Core / 04 osmanben1aden — 4Core / 05 HO KEY — 4Core",
+  notes:"OGSTAYLORE collects 4Core and Icon Taylore on five compact discs. No mind, no members, no clan. Both discographies stream in full on SoundCloud, below.",
+  credits:"Music / 4Core, Icon Taylore\nLabel / OGSTAYLORE\nFormat / Five compact discs\nStreams / SoundCloud"
 };
-const HERO_SRC="OGSTAYLORE opens five discs. no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs. CODE:Veronica, JES, VO1DWAR, osmanben1aden, HO KEY. 4Core, Icon Taylore. Streams at soundcloud.com/coreforu and soundcloud.com/myeco. Play in order. ";
+const HERO_SRC="OGSTAYLORE opens five discs. no mind, no members, no clan. A collected edition of 4Core and Icon Taylore, pressed on five compact discs. CODE:Veronica, JES, VO1DWAR, osmanben1aden, HO KEY. 4Core, Icon Taylore. Streams at soundcloud.com/coreforu and soundcloud.com/myeco. Play in order. ";
 let tab='tracks';
 
 /* ---------- smooth scroll ---------- */
@@ -376,7 +376,7 @@ async function initGL(){
     for(let a=0;a<360;a+=3){const t=a*Math.PI/180,r1=a%30?566:552;x.beginPath();x.moveTo(N/2+Math.cos(t)*r1,N/2+Math.sin(t)*r1);x.lineTo(N/2+Math.cos(t)*596,N/2+Math.sin(t)*596);x.stroke()}};
   const mono=(x,size,lines,X,Y)=>{x.fillStyle=INK;x.font=`${size}px "IBM Plex Mono", monospace`;lines.forEach((l,i)=>x.fillText(l,X,Y+i*size*1.5))};
   const covers=await Promise.all([1,2,3,4,5].map(n=>img(`assets/covers/${n}.png`)));
-  const TR=[['CODE:VERONICA','4COR3'],['!!!JES!!!','4COR3 FEAT. 4CORE'],['VO1DWAR','4COR3'],['OSMANBEN1ADEN','4COR3'],['HO KEY','4COR3']];
+  const TR=[['CODE:VERONICA','4CORE'],['!!!JES!!!','4CORE FEAT. 4CORE'],['VO1DWAR','4CORE'],['OSMANBEN1ADEN','4CORE'],['HO KEY','4CORE']];
   // cover full-bleed, pixelated on purpose (source covers are tiny), title band + logo cut on top
   const discTex=i=>sheet(x=>{x.imageSmoothingEnabled=false;x.drawImage(covers[i],0,0,N,N);x.imageSmoothingEnabled=true;
     x.fillStyle=GROUND;x.fillRect(0,860,N,120);x.fillStyle=INK;x.textAlign='center';
