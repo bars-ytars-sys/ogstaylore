@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rule{display:inline-block;width:11vw;height:1px;background:currentColor;vertical-align:middle;position:relative;margin:0 .2em}
 .rule.arrow::after{content:"";position:absolute;right:0;top:-4px;border:4px solid transparent;border-left:7px solid currentColor;border-right:0;transform:translateX(2px)}
 .row{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--chalk);margin:0 var(--pad) 1px}
-.row div{position:relative;padding:.9rem .75rem 2.4rem;border-left:1px solid var(--chalk);overflow:hidden}
+.row div{position:relative;padding:.9rem .75rem 2.4rem;overflow-wrap:anywhere;border-left:1px solid var(--chalk);overflow:hidden}
 .row div:first-child{border-left:0}
 .row span{position:relative;z-index:1;transition:color .3s .9s}
 .row .hl::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .9s var(--ease) .5s}
@@ -139,11 +139,11 @@ footer{background:var(--ink)}
   <div class="strip rv"><span class="bullet">About this album</span></div>
   <p class="lede" id="lede">OGSTAYLORE opens five discs<sup class="note">SET (5 CDS)</sup> <span class="rule arrow"></span> no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs<sup class="note">EDITION (FULL)</sup> <span class="rule"></span> play in order.</p>
   <div class="row rv" id="row">
-    <div><span>No mind</span></div><div><span>No members</span></div><div><span>No clan</span></div><div><span>4COR3</span></div><div class="hl"><span>MYECO</span></div>
+    <div><span>CODE:Veronica</span></div><div><span>!!!!!!!!!!!!JES!!!!!!!!!!!!</span></div><div><span>VO1DWAR</span></div><div><span>osmanben1aden</span></div><div class="hl"><span>HO KEY</span></div>
   </div>
   <div class="cards">
     <div class="card rv" id="count"><b>05</b><p>Compact discs in<br>the complete edition</p></div>
-    <div class="card rv"><b>2</b><p>Artists:<br>4COR3, MYECO</p></div>
+    <div class="card rv"><b>3</b><p>Names:<br>4Core, Icon, Taylore</p></div>
     <div class="card rv"><b>0</b><p>Minds, members,<br>clans</p></div>
   </div>
 </section>
@@ -210,11 +210,11 @@ let dirty=true;
 
 /* ---------- copy ---------- */
 const TEXTS={
-  tracks:"01 NO MIND / 02 NO MEMBERS / 03 NO CLAN / 04 4COR3 — soundcloud.com/coreforu / 05 MYECO — soundcloud.com/myeco",
+  tracks:"01 CODE:Veronica — 4COR3 / 02 !!!!!!!!!!!!JES!!!!!!!!!!!! (feat. 4CORE) — 4COR3 / 03 VO1DWAR — 4COR3 / 04 osmanben1aden — 4COR3 / 05 HO KEY — 4COR3",
   notes:"OGSTAYLORE collects 4COR3 and MYECO on five compact discs. No mind, no members, no clan. Both discographies stream in full on SoundCloud, below.",
-  credits:"Music / 4COR3, MYECO\nLabel / OGSTAYLORE\nFormat / Five compact discs\nStreams / SoundCloud"
+  credits:"Music / 4COR3, MYECO\nNames / 4Core, Icon, Taylore\nLabel / OGSTAYLORE\nFormat / Five compact discs\nStreams / SoundCloud"
 };
-const HERO_SRC="OGSTAYLORE opens five discs. no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs. No mind, No members, No clan, 4COR3, MYECO. Streams at soundcloud.com/coreforu and soundcloud.com/myeco. Play in order. ";
+const HERO_SRC="OGSTAYLORE opens five discs. no mind, no members, no clan. A collected edition of 4COR3 and MYECO, pressed on five compact discs. CODE:Veronica, JES, VO1DWAR, osmanben1aden, HO KEY. 4Core, Icon, Taylore. Streams at soundcloud.com/coreforu and soundcloud.com/myeco. Play in order. ";
 let tab='tracks';
 
 /* ---------- smooth scroll ---------- */
@@ -358,7 +358,7 @@ async function initGL(){
   const img=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
   const N=1254, GROUND='#cdd3df', INK='#0a1230';
   const tint=(im,col)=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return c};
-  const [stk,logo,nomind,pix]=(await Promise.all(['sticker','logo_noise','nomind','pixlogo'].map(n=>img(`assets/${n}.png`)))).map(i=>tint(i,INK));
+  const [logo,pix]=(await Promise.all(['logo_noise','pixlogo'].map(n=>img(`assets/${n}.png`)))).map(i=>tint(i,INK));
   const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   function sheet(fn){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle=GROUND;x.fillRect(0,0,N,N);
     const R=rng(11);for(let i=0;i<3000;i++){x.fillStyle=`rgba(10,18,48,${R()*.3})`;x.fillRect(R()*N,R()*N,1.6,1.6)}
@@ -367,11 +367,15 @@ async function initGL(){
   const rings=x=>{x.strokeStyle=INK;x.lineWidth=2;[600,548,212].forEach(r=>{x.beginPath();x.arc(N/2,N/2,r,0,7);x.stroke()});
     for(let a=0;a<360;a+=3){const t=a*Math.PI/180,r1=a%30?566:552;x.beginPath();x.moveTo(N/2+Math.cos(t)*r1,N/2+Math.sin(t)*r1);x.lineTo(N/2+Math.cos(t)*596,N/2+Math.sin(t)*596);x.stroke()}};
   const mono=(x,size,lines,X,Y)=>{x.fillStyle=INK;x.font=`${size}px "IBM Plex Mono", monospace`;lines.forEach((l,i)=>x.fillText(l,X,Y+i*size*1.5))};
-  const texA=sheet(x=>{rings(x);put(x,logo,N/2,390,720);put(x,nomind,N/2,900,300)});
-  const texB=sheet(x=>{rings(x);put(x,pix,N/2,380,840);put(x,nomind,N/2+40,880,250);mono(x,30,['4COR3 · MYECO'],N/2-120,1060)});
-  const texC=sheet(x=>{rings(x);put(x,stk,N/2,N/2,860)});
+  const covers=await Promise.all([1,2,3,4,5].map(n=>img(`assets/covers/${n}.png`)));
+  const TR=[['CODE:VERONICA','4COR3'],['!!!JES!!!','4COR3 FEAT. 4CORE'],['VO1DWAR','4COR3'],['OSMANBEN1ADEN','4COR3'],['HO KEY','4COR3']];
+  // cover full-bleed, pixelated on purpose (source covers are tiny), title band + logo cut on top
+  const discTex=i=>sheet(x=>{x.imageSmoothingEnabled=false;x.drawImage(covers[i],0,0,N,N);x.imageSmoothingEnabled=true;
+    x.fillStyle=GROUND;x.fillRect(0,860,N,120);x.fillStyle=INK;x.textAlign='center';
+    x.font='44px "IBM Plex Mono", monospace';x.fillText(TR[i][0],N/2,915);
+    x.font='26px "IBM Plex Mono", monospace';x.fillText(`${TR[i][1]} · 0${i+1}`,N/2,958);x.textAlign='left';put(x,logo,N/2+150,330,380);rings(x)});
   const cover=sheet(x=>{put(x,pix,N/2,560,1100);put(x,logo,880,1010,460);mono(x,36,['OGSTAYLORE','5CD SET'],70,110)});
-  const inside=sheet(x=>{mono(x,30,['OGSTAYLORE — FIVE CD EDITION','','01  NO MIND','02  NO MEMBERS','03  NO CLAN','04  4COR3   soundcloud.com/coreforu','05  MYECO   soundcloud.com/myeco','','no mind / no members / no clan'],70,110)});
+  const inside=sheet(x=>{mono(x,30,['OGSTAYLORE — FIVE CD EDITION','','01  CODE:Veronica','02  !!!JES!!! (feat. 4CORE)','03  VO1DWAR','04  osmanben1aden','05  HO KEY','','4COR3 — 4Core / Icon / Taylore','soundcloud.com/coreforu','','no mind / no members / no clan'],70,110)});
 
   // ---- disc ----
   const G={label:new THREE.RingGeometry(.3,.985,128,1),hub:new THREE.RingGeometry(.125,.3,64,1),
@@ -382,7 +386,7 @@ async function initGL(){
     clear:new THREE.MeshPhysicalMaterial({color:0xe8eeff,roughness:.08,transparent:true,opacity:.35,clearcoat:1,side:THREE.DoubleSide}),
     accent:new THREE.MeshBasicMaterial({color:0x3d6bff})};
   const labelMat=t=>new THREE.MeshStandardMaterial({map:t,metalnessMap:t,metalness:1,roughness:.42});
-  const LABELS=[labelMat(texA),labelMat(texC),labelMat(texB),labelMat(texA),labelMat(texB)];
+  const LABELS=[0,1,2,3,4].map(i=>labelMat(discTex(i)));
   function makeDisc(i){const g=new THREE.Group(),add=(geo,mat,z=0,ry=0)=>{const m=new THREE.Mesh(geo,mat);m.position.z=z;m.rotation.y=ry;g.add(m);return m};
     add(G.label,LABELS[i],.01);add(G.label,M.data,-.01,Math.PI);add(G.hub,M.clear,.01);add(G.hub,M.clear,-.01);
     add(G.rim,M.silver);add(G.bevel,M.silver);add(G.hole,M.clear);add(G.stack,M.clear,.011);add(G.stack,M.clear,-.011);
